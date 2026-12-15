@@ -12,6 +12,14 @@ x-nextin:
 proxies: []
 
 proxy-groups:
+ - name: "🚀 节点选择"
+    type: select
+    include-all-proxies: true
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    proxies:
+      - "♻️ 自动选择"
+      - "🛡️ 故障转移"
+      - DIRECT
   - name: "Anthropic"
     type: select
     include-all-proxies: true
@@ -53,15 +61,7 @@ proxy-groups:
     include-all-proxies: true
     filter: "(?i)(🇩🇪|德国|法兰克福|柏林|慕尼黑|纽伦堡|Germany|Frankfurt|Berlin|Munich|Nuremberg|(?:^|[^a-zA-Z])DE(?:[^a-zA-Z]|$))"
     exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
-
-  - name: "🚀 节点选择"
-    type: select
-    include-all-proxies: true
-    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
-    proxies:
-      - "♻️ 自动选择"
-      - "🛡️ 故障转移"
-      - DIRECT
+  
   - name: "✦ OpenAI"
     type: select
     include-all-proxies: true
