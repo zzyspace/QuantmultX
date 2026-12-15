@@ -1,0 +1,449 @@
+# Based on Nextin Hub · 自定义 Mihomo 订阅模板
+# 分流使用下方 rules 和本地 GeoSite / GeoIP 库，无需远程规则订阅。
+# builder 仅保留原生成器支持的基础选项。重新生成时请核对自定义分组、直连规则和 GeoIP。
+# Rule data source: MetaCubeX/meta-rules-dat (GPL-3.0).
+x-nextin:
+  version: 1
+  mode: subscription-template
+  name: "AI 平台合集、OpenAI、Anthropic、Google Gemini、xAI、GitHub、TikTok、海外社交合集（含 Telegram、Discord、WhatsApp）、X / Twitter、Facebook、Apple 中国、iCloud、Apple 国际、OneDrive、Dropbox、Google、海外游戏合集、Microsoft、Docker、Amazon、Cloudflare、Notion、GitLab、中国域名、海外域名、Tailscale 直连"
+  builder: "{\"schemaVersion\":1,\"catalogVersion\":\"routing-1-1dee4937\",\"ruleIDs\":[\"private-domain\",\"private-ip\",\"ads\",\"openai\",\"anthropic\",\"gemini\",\"xai\",\"github\",\"ai-all\",\"tiktok\",\"twitter\",\"facebook\",\"social-all\",\"apple-cn\",\"icloud\",\"onedrive\",\"dropbox\",\"google\",\"games-all\",\"microsoft\",\"docker\",\"amazon\",\"cloudflare\",\"notion\",\"gitlab\",\"cn-domain\",\"cn-ip\",\"gfw\",\"global\"],\"defaultPolicy\":{\"includePattern\":\".*\",\"excludeRegions\":[],\"excludePattern\":\"\",\"groupType\":\"select\"},\"ruleOverrides\":{},\"matchTarget\":\"direct\"}"
+
+
+proxies: []
+
+proxy-groups:
+  - name: "Anthropic"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    proxies:
+      - "🚀 节点选择"
+      - "US"
+      - "HK"
+      - "DE"
+      - DIRECT
+
+  - name: "Paypal"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    proxies:
+      - "🚀 节点选择"
+      - "US"
+      - "HK"
+      - "DE"
+      - DIRECT
+
+  - name: "US"
+    type: select
+    include-all-proxies: true
+    filter: "(?i)(🇺🇸|美国|美西|美东|美中|北美|United States|USA|America|洛杉矶|硅谷|圣何塞|西雅图|纽约|达拉斯|芝加哥|凤凰城|波特兰|拉斯维加斯|俄勒冈|圣克拉拉|费利蒙|华盛顿|迈阿密|亚特兰大|(?:^|[^a-zA-Z])US(?:[^a-zA-Z]|$))"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+
+  - name: "HK"
+    type: select
+    include-all-proxies: true
+    filter: "(?i)(🇭🇰|香港|港|Hong ?Kong|(?:^|[^a-zA-Z])HK(?:[^a-zA-Z]|$))"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+
+  - name: "DE"
+    type: select
+    include-all-proxies: true
+    filter: "(?i)(🇩🇪|德国|法兰克福|柏林|慕尼黑|纽伦堡|Germany|Frankfurt|Berlin|Munich|Nuremberg|(?:^|[^a-zA-Z])DE(?:[^a-zA-Z]|$))"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+
+  - name: "🚀 节点选择"
+    type: select
+    include-all-proxies: true
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    proxies:
+      - "♻️ 自动选择"
+      - "🛡️ 故障转移"
+      - DIRECT
+  - name: "✦ OpenAI"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Google Gemini"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "xAI"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "AI 平台合集"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "TikTok"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "X / Twitter"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Facebook"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "海外社交合集"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "iCloud"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Apple 国际"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "OneDrive"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Dropbox"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Google"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Microsoft"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Amazon"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Cloudflare"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Notion"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "⌘ GitHub"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "GitLab"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Docker"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "海外游戏合集"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "GFW 列表"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "◎ 海外域名"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+  - name: "♻️ 自动选择"
+    type: url-test
+    include-all-proxies: true
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+  - name: "🛡️ 故障转移"
+    type: fallback
+    include-all-proxies: true
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+
+rules:
+  # 自定义前置规则（由 Quantumult X 规则转换）
+  - "DOMAIN-KEYWORD,mempool,🚀 节点选择"
+  - "DOMAIN-KEYWORD,arcsite,🚀 节点选择"
+  - "DOMAIN-KEYWORD,merlinchain,🚀 节点选择"
+  - "DOMAIN,msmp.abchina.com.cn,REJECT"
+  - "DOMAIN-KEYWORD,schwab,DIRECT"
+  - "DOMAIN-KEYWORD,hsbc,DIRECT"
+  - "DOMAIN-KEYWORD,wise,DIRECT"
+  - "DOMAIN-KEYWORD,trimble,🚀 节点选择"
+  - "DOMAIN-KEYWORD,tktn,US"
+  - "DOMAIN-SUFFIX,war.gov,US"
+  - "DOMAIN-SUFFIX,plasma-one.tech,HK"
+  - "DOMAIN-SUFFIX,plasma.to,HK"
+  - "DOMAIN-KEYWORD,sumsub,HK"
+  - "DOMAIN-SUFFIX,fenno.ai,🚀 节点选择"
+  - "DOMAIN-KEYWORD,zerion,🚀 节点选择"
+  - "DOMAIN-KEYWORD,chinatax,DIRECT"
+  - "DOMAIN-SUFFIX,meta.ai,US"
+  - "DOMAIN-SUFFIX,muse.ai,US"
+  - "DOMAIN-KEYWORD,metaaivm,US"
+  - "DOMAIN,cdn.usefathom.com,Anthropic"
+  - "DOMAIN-SUFFIX,anthropic.com,Anthropic"
+  - "DOMAIN-SUFFIX,claude.ai,Anthropic"
+  - "DOMAIN-SUFFIX,claude.com,Anthropic"
+  - "DOMAIN-SUFFIX,claudeusercontent.com,Anthropic"
+  - "DOMAIN-SUFFIX,claude.app,Anthropic"
+  - "DOMAIN-SUFFIX,claudemcpcontent.com,Anthropic"
+  - "DOMAIN-SUFFIX,clau.de,Anthropic"
+  - "DOMAIN,http-intake.logs.us5.datadoghq.com,Anthropic"
+  # Apple Intelligence / Siri / Relay rules
+  # Route these domains to a supported-region proxy group, such as a US node.
+  - "DOMAIN,guzzoni.apple.com,🚀 节点选择"
+  - "DOMAIN-SUFFIX,smoot.apple.com,🚀 节点选择"
+  - "DOMAIN,api-siri-prod.apple.com,🚀 节点选择"
+  - "DOMAIN,seed.siri.apple.com,🚀 节点选择"
+  - "DOMAIN,apple-relay.apple.com,🚀 节点选择"
+  - "DOMAIN,apple-relay.cloudflare.com,🚀 节点选择"
+  - "DOMAIN,apple-relay.fastly-edge.com,🚀 节点选择"
+  - "DOMAIN,cp4.cloudflare.com,🚀 节点选择"
+  - "DOMAIN,apple-relay.mask.apple-dns.net,🚀 节点选择"
+  - "DOMAIN,mask-api.icloud.com,🚀 节点选择"
+  - "DOMAIN,mask-api.fe2.apple-dns.net,🚀 节点选择"
+  - "DOMAIN,apple-relay.akamaized.net,🚀 节点选择"
+  - "DOMAIN,apple-carry-relay.cloudflare.com,🚀 节点选择"
+  - "DOMAIN,gspe1-ssl.ls.apple.com,🚀 节点选择"
+  - "DOMAIN,gateway.icloud.com,🚀 节点选择"
+  - "DOMAIN,probe.icloud.com,🚀 节点选择"
+  - "DOMAIN,metrics.icloud.com,🚀 节点选择"
+  - "DOMAIN,wps.apple.com,🚀 节点选择"
+  - "DOMAIN-KEYWORD,bybit,DE"
+  - "DOMAIN-KEYWORD,kraken,DE"
+  - "DOMAIN-KEYWORD,n26,DE"
+  - "DOMAIN-SUFFIX,usercentrics.eu,DE"
+  - "DOMAIN-KEYWORD,number26,DE"
+  - "DOMAIN-KEYWORD,braze,DE"
+  - "DOMAIN-KEYWORD,tech26,DE"
+  - "DOMAIN-KEYWORD,giffgaff,DE"
+  - "DOMAIN-KEYWORD,bycsi,DE"
+  - "DOMAIN-KEYWORD,ffe390afd658c19dcbf707e0597b846d,DE"
+  - "DOMAIN-KEYWORD,ffbbbdc6d3c353211fe2ba39c9f744cd,DE"
+  - "DOMAIN-KEYWORD,byapps,DE"
+  - "DOMAIN-KEYWORD,bybdc6,DE"
+  - "DOMAIN-KEYWORD,byd3c3,DE"
+  - "DOMAIN-KEYWORD,byabcde,DE"
+  # Tailscale 控制服务、中继及设备域名。私有 IP 由下方网段覆盖。
+  - "DOMAIN-SUFFIX,tailscale.com,DIRECT"
+  - "DOMAIN-SUFFIX,ts.net,DIRECT"
+  # 私有网络 · Nextin bundled MRS
+  - "GEOSITE,private,DIRECT"
+  # 私有 IP · 28 rules
+  - "IP-CIDR,0.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve"
+  - "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR,169.254.0.0/16,DIRECT,no-resolve"
+  - "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve"
+  - "IP-CIDR,192.0.0.0/24,DIRECT,no-resolve"
+  - "IP-CIDR,192.0.2.0/24,DIRECT,no-resolve"
+  - "IP-CIDR,192.31.196.0/24,DIRECT,no-resolve"
+  - "IP-CIDR,192.52.193.0/24,DIRECT,no-resolve"
+  - "IP-CIDR,192.88.99.0/24,DIRECT,no-resolve"
+  - "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve"
+  - "IP-CIDR,198.18.0.0/15,DIRECT,no-resolve"
+  - "IP-CIDR,198.51.100.0/24,DIRECT,no-resolve"
+  - "IP-CIDR,203.0.113.0/24,DIRECT,no-resolve"
+  - "IP-CIDR,224.0.0.0/3,DIRECT,no-resolve"
+  - "IP-CIDR6,::/127,DIRECT,no-resolve"
+  - "IP-CIDR6,64:ff9b::/96,DIRECT,no-resolve"
+  - "IP-CIDR6,64:ff9b:1::/48,DIRECT,no-resolve"
+  - "IP-CIDR6,100::/64,DIRECT,no-resolve"
+  - "IP-CIDR6,2001::/23,DIRECT,no-resolve"
+  - "IP-CIDR6,2001:db8::/32,DIRECT,no-resolve"
+  - "IP-CIDR6,2620:4f:8000::/48,DIRECT,no-resolve"
+  - "IP-CIDR6,3fff::/20,DIRECT,no-resolve"
+  - "IP-CIDR6,5f00::/16,DIRECT,no-resolve"
+  - "IP-CIDR6,fc00::/7,DIRECT,no-resolve"
+  - "IP-CIDR6,fe80::/10,DIRECT,no-resolve"
+  - "IP-CIDR6,ff00::/8,DIRECT,no-resolve"
+  # 广告拦截 · Nextin bundled MRS
+  - "GEOSITE,category-ads-all,REJECT"
+  # OpenAI · Nextin bundled MRS
+  - "GEOSITE,openai,✦ OpenAI"
+  # Anthropic · Nextin bundled MRS
+  - "GEOSITE,anthropic,Anthropic"
+  # Google Gemini · Nextin bundled MRS
+  - "GEOSITE,google-gemini,Google Gemini"
+  # xAI · Nextin bundled MRS
+  - "GEOSITE,xai,xAI"
+  # GitHub · Nextin bundled MRS
+  - "GEOSITE,github,⌘ GitHub"
+  # AI 平台合集 · Nextin bundled MRS
+  - "GEOSITE,category-ai-!cn,AI 平台合集"
+  # TikTok · Nextin bundled MRS
+  - "GEOSITE,tiktok,TikTok"
+  # X / Twitter · Nextin bundled MRS
+  - "GEOSITE,twitter,X / Twitter"
+  # 通讯服务共用海外社交组，优先于 Facebook、Google 等平台规则
+  - "GEOSITE,telegram,海外社交合集"
+  - "GEOIP,telegram,海外社交合集,no-resolve"
+  - "GEOSITE,discord,海外社交合集"
+  - "GEOSITE,whatsapp,海外社交合集"
+  # Facebook · Nextin bundled MRS
+  - "GEOSITE,facebook,Facebook"
+  # 海外社交合集 · Nextin bundled MRS
+  - "GEOSITE,category-social-media-!cn,海外社交合集"
+  # Apple 中国 · Nextin bundled MRS
+  - "GEOSITE,apple-cn,DIRECT"
+  # iCloud 中国 · 优先直连带 cn 标签的 iCloud 域名
+  - "GEOSITE,icloud@cn,DIRECT"
+  # iCloud · Nextin bundled MRS
+  - "GEOSITE,icloud,iCloud"
+  # 保留中国区 Apple 服务和中国域名直连，iCloud 已在上方单独处理
+  - "GEOSITE,apple@cn,DIRECT"
+  - "AND,((GEOSITE,apple),(GEOSITE,cn)),DIRECT"
+  - "GEOSITE,apple,Apple 国际"
+  # OneDrive · Nextin bundled MRS
+  - "GEOSITE,onedrive,OneDrive"
+  # Dropbox · Nextin bundled MRS
+  - "GEOSITE,dropbox,Dropbox"
+  # Google · Nextin bundled MRS
+  - "GEOSITE,google,Google"
+  # 海外游戏合集 · Nextin bundled MRS
+  - "GEOSITE,category-games-!cn,海外游戏合集"
+  # Microsoft · Nextin bundled MRS
+  - "GEOSITE,microsoft,Microsoft"
+  # Docker · Nextin bundled MRS
+  - "GEOSITE,docker,Docker"
+  # Amazon · Nextin bundled MRS
+  - "GEOSITE,amazon,Amazon"
+  # Cloudflare · Nextin bundled MRS
+  - "GEOSITE,cloudflare,Cloudflare"
+  # Notion · Nextin bundled MRS
+  - "GEOSITE,notion,Notion"
+  # GitLab · Nextin bundled MRS
+  - "GEOSITE,gitlab,GitLab"
+  # 中国域名 · Nextin bundled MRS
+  - "GEOSITE,cn,DIRECT"
+  # GFW 列表 · Nextin bundled MRS
+  - "GEOSITE,gfw,GFW 列表"
+  # 海外域名 · Nextin bundled MRS
+  - "GEOSITE,geolocation-!cn,◎ 海外域名"
+  # 中国 IP · 仅匹配纯 IP 连接或已解析的国内 IP，不为未命中域名触发本地 DNS
+  - "GEOIP,CN,DIRECT,no-resolve"
+  - "MATCH,DIRECT"
