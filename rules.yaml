@@ -12,7 +12,7 @@ x-nextin:
 proxies: []
 
 proxy-groups:
- - name: "🚀 节点选择"
+  - name: "🚀 节点选择"
     type: select
     include-all-proxies: true
     exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
