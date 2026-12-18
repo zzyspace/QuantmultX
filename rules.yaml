@@ -284,6 +284,7 @@ proxy-groups:
 
 rules:
   # 自定义前置规则（由 Quantumult X 规则转换）
+  - "DOMAIN-SUFFIX,interactivebrokers.com,US"
   - "DOMAIN-KEYWORD,mempool,🚀 节点选择"
   - "DOMAIN-KEYWORD,arcsite,🚀 节点选择"
   - "DOMAIN-KEYWORD,merlinchain,🚀 节点选择"
