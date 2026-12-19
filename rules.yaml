@@ -2,6 +2,27 @@
 # 分流使用下方 rules 和本地 GeoSite / GeoIP 库，无需远程规则订阅。
 # builder 仅保留原生成器支持的基础选项。重新生成时请核对自定义分组、直连规则和 GeoIP。
 # Rule data source: MetaCubeX/meta-rules-dat (GPL-3.0).
+# 
+# 绕过网段
+# === Tailscale 官方香港 DERP / STUN 节点（Region 20 hkg，用于 STUN 探测公网 IP 与备用中继）===
+# 103.6.84.152/32                # 香港 DERP/STUN 节点 IPv4 (derp20b)
+# 205.147.105.30/32              # 香港 DERP/STUN 节点 IPv4 (derp20c)
+# 205.147.105.78/32              # 香港 DERP/STUN 节点 IPv4 (hkg)
+# 2403:2500:8000:1::ef6/128      # 香港 DERP/STUN 节点 IPv6 (derp20b)
+# 2403:2500:8000:1::5fb/128      # 香港 DERP/STUN 节点 IPv6 (hkg)
+# 2403:2500:8000:1::e9a/128      # 香港 DERP/STUN 节点 IPv6 (hkg)
+# 
+# === 自建上海 DERP / STUN 服务器（阿里云 ECS）===
+# 139.196.140.215/32             # derp.comeover.cn（TCP 8443 中继 / UDP 3478 STUN）
+# 
+# === 家中 Mac mini 宽带公网网段（福建移动，保证直连打洞不进 VPN 隧道）===
+# 2409:8a34::/32                 # Mac 端福建移动宽带 IPv6 网段（规避临时 IPv6 轮换失效）
+# 183.253.0.0/16                 # Mac 端福建移动宽带 IPv4 公网网段
+# 
+# === Tailscale 虚拟内网网段（避免 Tailscale 隧道流量被二次接管）===
+# 100.64.0.0/10                  # Tailscale CGNAT IPv4 虚拟网段
+# fd7a:115c:a1e0::/48            # Tailscale ULA IPv6 虚拟网段
+
 x-nextin:
   version: 1
   mode: subscription-template
