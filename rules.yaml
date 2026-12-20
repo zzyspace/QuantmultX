@@ -147,6 +147,18 @@ proxy-groups:
       - DIRECT
       - REJECT
 
+  - name: "DNS"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    proxies:
+      - "🚀 节点选择"
+      - "US"
+      - "HK"
+      - "DE"
+      - DIRECT
+
   - name: "US"
     type: select
     include-all-proxies: true
@@ -415,6 +427,9 @@ rules:
   - "DOMAIN,dns.google,🚀 节点选择"
   - "IP-CIDR,1.1.1.1/32,🚀 节点选择,no-resolve"
   - "IP-CIDR,8.8.8.8/32,🚀 节点选择,no-resolve"
+  # 测泄露检测网站及其随机子域名走代理
+  - "DOMAIN-KEYWORD,browserleaks,🚀 节点选择"
+  - "DOMAIN-SUFFIX,ipleak.net,🚀 节点选择"
 
   # 自定义前置规则
   - "DOMAIN-KEYWORD,mempool,🚀 节点选择"
