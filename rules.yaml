@@ -29,6 +29,98 @@ x-nextin:
   name: "AI 平台合集、OpenAI、Anthropic、Google Gemini、xAI、GitHub、TikTok、海外社交合集（含 Telegram、Discord、WhatsApp）、X / Twitter、Facebook、Apple 中国、iCloud、Apple 国际、OneDrive、Dropbox、Google、海外游戏合集、Microsoft、Docker、Amazon、Cloudflare、Notion、GitLab、中国域名、海外域名、Tailscale 直连"
   builder: "{\"schemaVersion\":1,\"catalogVersion\":\"routing-1-1dee4937\",\"ruleIDs\":[\"private-domain\",\"private-ip\",\"ads\",\"openai\",\"anthropic\",\"gemini\",\"xai\",\"github\",\"ai-all\",\"tiktok\",\"twitter\",\"facebook\",\"social-all\",\"apple-cn\",\"icloud\",\"onedrive\",\"dropbox\",\"google\",\"games-all\",\"microsoft\",\"docker\",\"amazon\",\"cloudflare\",\"notion\",\"gitlab\",\"cn-domain\",\"cn-ip\",\"gfw\",\"global\"],\"defaultPolicy\":{\"includePattern\":\".*\",\"excludeRegions\":[],\"excludePattern\":\"\",\"groupType\":\"select\"},\"ruleOverrides\":{},\"matchTarget\":\"direct\"}"
 
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  listen: 127.0.0.1:1053
+  use-hosts: true
+  use-system-hosts: true
+  respect-rules: true
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  nameserver:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+    - tcp://1.1.1.1
+    - tcp://8.8.8.8
+  direct-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  direct-nameserver-follow-policy: true
+  nameserver-policy:
+    '+.lan,+.local,+.home.arpa': system
+    '+.msftconnecttest.com,+.msftncsi.com,captive.apple.com':
+      - 223.5.5.5
+      - 119.29.29.29
+    '+.ankasa.cn,+.aqara.cn,+.aqara.com,+.lumiunited.cn,+.lumiunited.com':
+      - 223.5.5.5
+      - 119.29.29.29
+    '+.qq.com,+.qq.com.cn,+.tencent.com':
+      - 223.5.5.5
+      - 119.29.29.29
+    '+.wechat.com,+.weixin.com,+.servicewechat.com':
+      - 223.5.5.5
+      - 119.29.29.29
+    '+.qpic.cn,+.qlogo.cn,+.gtimg.cn,+.gtimg.com':
+      - 223.5.5.5
+      - 119.29.29.29
+    '+.tenpay.com,+.wechatpay.cn,+.weixinbridge.com,+.weixinsxy.com':
+      - 223.5.5.5
+      - 119.29.29.29
+    '+.cn':
+      - 223.5.5.5
+      - 119.29.29.29
+      - https://223.5.5.5/dns-query
+      - https://1.12.12.12/dns-query
+    'geosite:cn':
+      - 223.5.5.5
+      - 119.29.29.29
+      - https://223.5.5.5/dns-query
+      - https://1.12.12.12/dns-query
+  fake-ip-filter:
+    - '+.lan'
+    - '+.local'
+    - '+.home.arpa'
+    - '+.msftconnecttest.com'
+    - '+.msftncsi.com'
+    - 'captive.apple.com'
+    - 'time.*.com'
+    - 'time.*.gov'
+    - 'time.*.apple.com'
+    - '+.time.edu.cn'
+    - '+.ntp.org'
+    - '+.ankasa.cn'
+    - '+.aqara.cn'
+    - '+.aqara.com'
+    - '+.lumiunited.cn'
+    - '+.lumiunited.com'
+    - '+.qq.com'
+    - '+.qq.com.cn'
+    - '+.tencent.com'
+    - '+.wechat.com'
+    - '+.weixin.com'
+    - '+.servicewechat.com'
+    - '+.qpic.cn'
+    - '+.qlogo.cn'
+    - '+.gtimg.cn'
+    - '+.gtimg.com'
+    - '+.tenpay.com'
+    - '+.wechatpay.cn'
+    - '+.weixinbridge.com'
+    - '+.weixinsxy.com'
+    - '*.srv.nintendo.net'
+    - '*.stun.playstation.net'
+    - 'xbox.*.microsoft.com'
+    - '*.xboxlive.com'
+    - 'controlplane.tailscale.com'
 
 proxies: []
 
@@ -395,9 +487,9 @@ rules:
   - "DOMAIN,wps.apple.com,🚀 节点选择"
   
   # Aqara
-  - "DOMAIN,adashbc.ut.taobao.com,DIRECT"
-  - "DOMAIN,adashxgc.ut.taobao.com,DIRECT"
-  - "DOMAIN,pro.bugly.qq.com,DIRECT"
+  # - "DOMAIN,adashbc.ut.taobao.com,DIRECT"
+  # - "DOMAIN,adashxgc.ut.taobao.com,DIRECT"
+  # - "DOMAIN,pro.bugly.qq.com,DIRECT"
   
   # Tailscale 控制服务、中继及设备域名。私有 IP 由下方网段覆盖。
   - "DOMAIN-SUFFIX,tailscale.com,DIRECT"
