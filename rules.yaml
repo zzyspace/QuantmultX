@@ -332,6 +332,7 @@ rules:
   - "DOMAIN-SUFFIX,meta.ai,US"
   - "DOMAIN-SUFFIX,muse.ai,US"
   - "DOMAIN-KEYWORD,metaaivm,US"
+  
   # Anthropic
   - "DOMAIN,cdn.usefathom.com,Anthropic"
   - "DOMAIN-SUFFIX,anthropic.com,Anthropic"
@@ -342,6 +343,7 @@ rules:
   - "DOMAIN-SUFFIX,claudemcpcontent.com,Anthropic"
   - "DOMAIN-SUFFIX,clau.de,Anthropic"
   - "DOMAIN,http-intake.logs.us5.datadoghq.com,Anthropic"
+  
   # DE
   - "DOMAIN-KEYWORD,bybit,DE"
   - "DOMAIN-KEYWORD,kraken,DE"
@@ -358,6 +360,7 @@ rules:
   - "DOMAIN-KEYWORD,bybdc6,DE"
   - "DOMAIN-KEYWORD,byd3c3,DE"
   - "DOMAIN-KEYWORD,byabcde,DE"
+  
   # Apple Intelligence / Siri / Relay rules
   - "DOMAIN,guzzoni.apple.com,🚀 节点选择"
   - "DOMAIN-SUFFIX,smoot.apple.com,🚀 节点选择"
@@ -377,15 +380,19 @@ rules:
   - "DOMAIN,probe.icloud.com,🚀 节点选择"
   - "DOMAIN,metrics.icloud.com,🚀 节点选择"
   - "DOMAIN,wps.apple.com,🚀 节点选择"
+  
   # Aqara
   - "DOMAIN,adashbc.ut.taobao.com,DIRECT"
   - "DOMAIN,adashxgc.ut.taobao.com,DIRECT"
   - "DOMAIN,pro.bugly.qq.com,DIRECT"
+  
   # Tailscale 控制服务、中继及设备域名。私有 IP 由下方网段覆盖。
   - "DOMAIN-SUFFIX,tailscale.com,DIRECT"
   - "DOMAIN-SUFFIX,ts.net,DIRECT"
+  
   # 私有网络 · Nextin bundled MRS
   - "GEOSITE,private,DIRECT"
+  
   # 私有 IP · 28 rules
   - "IP-CIDR,0.0.0.0/8,DIRECT,no-resolve"
   - "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve"
@@ -415,6 +422,7 @@ rules:
   - "IP-CIDR6,fc00::/7,DIRECT,no-resolve"
   - "IP-CIDR6,fe80::/10,DIRECT,no-resolve"
   - "IP-CIDR6,ff00::/8,DIRECT,no-resolve"
+  
   # Paypal
   - "GEOSITE,paypal,Paypal"
   # 广告拦截 · Nextin bundled MRS
