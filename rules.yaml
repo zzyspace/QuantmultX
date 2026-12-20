@@ -52,8 +52,8 @@ dns:
     - tcp://1.1.1.1
     - tcp://8.8.8.8
   direct-nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
   direct-nameserver-follow-policy: true
   nameserver-policy:
     '+.lan,+.local,+.home.arpa': system
