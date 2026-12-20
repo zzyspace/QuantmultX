@@ -41,29 +41,6 @@ proxy-groups:
       - "♻️ 自动选择"
       - "🛡️ 故障转移"
       - DIRECT
-  - name: "Anthropic"
-    type: select
-    include-all-proxies: true
-    filter: ".*"
-    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
-    proxies:
-      - "🚀 节点选择"
-      - "US"
-      - "HK"
-      - "DE"
-      - DIRECT
-
-  - name: "Paypal"
-    type: select
-    include-all-proxies: true
-    filter: ".*"
-    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
-    proxies:
-      - "🚀 节点选择"
-      - "US"
-      - "HK"
-      - "DE"
-      - DIRECT
 
   - name: "US"
     type: select
@@ -82,7 +59,31 @@ proxy-groups:
     include-all-proxies: true
     filter: "(?i)(🇩🇪|德国|法兰克福|柏林|慕尼黑|纽伦堡|Germany|Frankfurt|Berlin|Munich|Nuremberg|(?:^|[^a-zA-Z])DE(?:[^a-zA-Z]|$))"
     exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+
+  - name: "Paypal"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    proxies:
+      - "🚀 节点选择"
+      - "US"
+      - "HK"
+      - "DE"
+      - DIRECT
   
+  - name: "Anthropic"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    proxies:
+      - "🚀 节点选择"
+      - "US"
+      - "HK"
+      - "DE"
+      - DIRECT
+      
   - name: "✦ OpenAI"
     type: select
     include-all-proxies: true
@@ -119,6 +120,24 @@ proxy-groups:
       - "🚀 节点选择"
       - DIRECT
 
+  - name: "iCloud"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+
+  - name: "Apple 国际"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    proxies:
+      - "🚀 节点选择"
+      - DIRECT
+      
   - name: "TikTok"
     type: select
     include-all-proxies: true
@@ -151,24 +170,6 @@ proxy-groups:
     include-all-proxies: true
     filter: ".*"
     exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
-    proxies:
-      - "🚀 节点选择"
-      - DIRECT
-
-  - name: "iCloud"
-    type: select
-    include-all-proxies: true
-    filter: ".*"
-    exclude-filter: "(?i)(?:(?:(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)))"
-    proxies:
-      - "🚀 节点选择"
-      - DIRECT
-
-  - name: "Apple 国际"
-    type: select
-    include-all-proxies: true
-    filter: ".*"
-    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
     proxies:
       - "🚀 节点选择"
       - DIRECT
@@ -304,27 +305,34 @@ proxy-groups:
     interval: 300
 
 rules:
-  # 自定义前置规则（由 Quantumult X 规则转换）
-  - "DOMAIN-SUFFIX,interactivebrokers.com,US"
+  # 自定义前置规则
   - "DOMAIN-KEYWORD,mempool,🚀 节点选择"
   - "DOMAIN-KEYWORD,arcsite,🚀 节点选择"
   - "DOMAIN-KEYWORD,merlinchain,🚀 节点选择"
-  - "DOMAIN,msmp.abchina.com.cn,REJECT"
-  - "DOMAIN-KEYWORD,schwab,DIRECT"
-  - "DOMAIN-KEYWORD,hsbc,DIRECT"
-  - "DOMAIN-KEYWORD,wise,DIRECT"
+  - "DOMAIN-SUFFIX,fenno.ai,🚀 节点选择"
+  - "DOMAIN-KEYWORD,zerion,🚀 节点选择"
   - "DOMAIN-KEYWORD,trimble,🚀 节点选择"
+  
+  - "DOMAIN-SUFFIX,interactivebrokers.com,US"
   - "DOMAIN-KEYWORD,tktn,US"
   - "DOMAIN-SUFFIX,war.gov,US"
+  
   - "DOMAIN-SUFFIX,plasma-one.tech,HK"
   - "DOMAIN-SUFFIX,plasma.to,HK"
   - "DOMAIN-KEYWORD,sumsub,HK"
-  - "DOMAIN-SUFFIX,fenno.ai,🚀 节点选择"
-  - "DOMAIN-KEYWORD,zerion,🚀 节点选择"
+  
+  - "DOMAIN-KEYWORD,schwab,DIRECT"
+  - "DOMAIN-KEYWORD,hsbc,DIRECT"
+  - "DOMAIN-KEYWORD,wise,DIRECT"
   - "DOMAIN-KEYWORD,chinatax,DIRECT"
+  
+  - "DOMAIN,msmp.abchina.com.cn,REJECT"
+  
+  # Muse
   - "DOMAIN-SUFFIX,meta.ai,US"
   - "DOMAIN-SUFFIX,muse.ai,US"
   - "DOMAIN-KEYWORD,metaaivm,US"
+  # Anthropic
   - "DOMAIN,cdn.usefathom.com,Anthropic"
   - "DOMAIN-SUFFIX,anthropic.com,Anthropic"
   - "DOMAIN-SUFFIX,claude.ai,Anthropic"
@@ -334,8 +342,23 @@ rules:
   - "DOMAIN-SUFFIX,claudemcpcontent.com,Anthropic"
   - "DOMAIN-SUFFIX,clau.de,Anthropic"
   - "DOMAIN,http-intake.logs.us5.datadoghq.com,Anthropic"
+  # DE
+  - "DOMAIN-KEYWORD,bybit,DE"
+  - "DOMAIN-KEYWORD,kraken,DE"
+  - "DOMAIN-KEYWORD,n26,DE"
+  - "DOMAIN-SUFFIX,usercentrics.eu,DE"
+  - "DOMAIN-KEYWORD,number26,DE"
+  - "DOMAIN-KEYWORD,braze,DE"
+  - "DOMAIN-KEYWORD,tech26,DE"
+  - "DOMAIN-KEYWORD,giffgaff,DE"
+  - "DOMAIN-KEYWORD,bycsi,DE"
+  - "DOMAIN-KEYWORD,ffe390afd658c19dcbf707e0597b846d,DE"
+  - "DOMAIN-KEYWORD,ffbbbdc6d3c353211fe2ba39c9f744cd,DE"
+  - "DOMAIN-KEYWORD,byapps,DE"
+  - "DOMAIN-KEYWORD,bybdc6,DE"
+  - "DOMAIN-KEYWORD,byd3c3,DE"
+  - "DOMAIN-KEYWORD,byabcde,DE"
   # Apple Intelligence / Siri / Relay rules
-  # Route these domains to a supported-region proxy group, such as a US node.
   - "DOMAIN,guzzoni.apple.com,🚀 节点选择"
   - "DOMAIN-SUFFIX,smoot.apple.com,🚀 节点选择"
   - "DOMAIN,api-siri-prod.apple.com,🚀 节点选择"
@@ -354,21 +377,9 @@ rules:
   - "DOMAIN,probe.icloud.com,🚀 节点选择"
   - "DOMAIN,metrics.icloud.com,🚀 节点选择"
   - "DOMAIN,wps.apple.com,🚀 节点选择"
-  - "DOMAIN-KEYWORD,bybit,DE"
-  - "DOMAIN-KEYWORD,kraken,DE"
-  - "DOMAIN-KEYWORD,n26,DE"
-  - "DOMAIN-SUFFIX,usercentrics.eu,DE"
-  - "DOMAIN-KEYWORD,number26,DE"
-  - "DOMAIN-KEYWORD,braze,DE"
-  - "DOMAIN-KEYWORD,tech26,DE"
-  - "DOMAIN-KEYWORD,giffgaff,DE"
-  - "DOMAIN-KEYWORD,bycsi,DE"
-  - "DOMAIN-KEYWORD,ffe390afd658c19dcbf707e0597b846d,DE"
-  - "DOMAIN-KEYWORD,ffbbbdc6d3c353211fe2ba39c9f744cd,DE"
-  - "DOMAIN-KEYWORD,byapps,DE"
-  - "DOMAIN-KEYWORD,bybdc6,DE"
-  - "DOMAIN-KEYWORD,byd3c3,DE"
-  - "DOMAIN-KEYWORD,byabcde,DE"
+  # Aqara
+  - "DOMAIN,adashbc.ut.taobao.com,DIRECT"
+  - "DOMAIN,pro.bugly.qq.com,DIRECT"
   # Tailscale 控制服务、中继及设备域名。私有 IP 由下方网段覆盖。
   - "DOMAIN-SUFFIX,tailscale.com,DIRECT"
   - "DOMAIN-SUFFIX,ts.net,DIRECT"
@@ -403,6 +414,8 @@ rules:
   - "IP-CIDR6,fc00::/7,DIRECT,no-resolve"
   - "IP-CIDR6,fe80::/10,DIRECT,no-resolve"
   - "IP-CIDR6,ff00::/8,DIRECT,no-resolve"
+  # Paypal
+  - "GEOSITE,paypal,Paypal"
   # 广告拦截 · Nextin bundled MRS
   - "GEOSITE,category-ads-all,REJECT"
   # OpenAI · Nextin bundled MRS
