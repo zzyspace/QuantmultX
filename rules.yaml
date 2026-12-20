@@ -42,6 +42,19 @@ proxy-groups:
       - "🛡️ 故障转移"
       - DIRECT
 
+  - name: "REJECTION"
+    type: select
+    include-all-proxies: true
+    filter: ".*"
+    exclude-filter: "(?i)(剩余|流量|套餐|到期|重置|官网|Traffic|Expire)"
+    proxies:
+      - "🚀 节点选择"
+      - "US"
+      - "HK"
+      - "DE"
+      - DIRECT
+      - REJECT
+
   - name: "US"
     type: select
     include-all-proxies: true
@@ -426,7 +439,7 @@ rules:
   # Paypal
   - "GEOSITE,paypal,Paypal"
   # 广告拦截 · Nextin bundled MRS
-  - "GEOSITE,category-ads-all,REJECT"
+  - "GEOSITE,category-ads-all,REJECTION"
   # OpenAI · Nextin bundled MRS
   - "GEOSITE,openai,✦ OpenAI"
   # Anthropic · Nextin bundled MRS
