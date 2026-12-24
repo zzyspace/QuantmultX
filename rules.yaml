@@ -447,7 +447,7 @@ rules:
   - "DOMAIN-SUFFIX,plasma.to,HK"
   - "DOMAIN-KEYWORD,sumsub,HK"
   
-  - "DOMAIN-KEYWORD,Anthropic,DIRECT"
+  - "DOMAIN-KEYWORD,schwab,Anthropic"
   - "DOMAIN-KEYWORD,hsbc,DIRECT"
   - "DOMAIN-KEYWORD,wise,DIRECT"
   - "DOMAIN-KEYWORD,chinatax,DIRECT"
