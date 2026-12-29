@@ -438,9 +438,9 @@ rules:
   - "DOMAIN-SUFFIX,fenno.ai,🚀 节点选择"
   - "DOMAIN-KEYWORD,zerion,🚀 节点选择"
   - "DOMAIN-KEYWORD,trimble,🚀 节点选择"
+  - "DOMAIN-KEYWORD,tktn,🚀 节点选择"
   
   - "DOMAIN-SUFFIX,interactivebrokers.com,US"
-  - "DOMAIN-KEYWORD,tktn,US"
   - "DOMAIN-SUFFIX,war.gov,US"
   
   - "DOMAIN-SUFFIX,plasma-one.tech,HK"
